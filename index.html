@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>e-RPH</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="e-RPH">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+  html,body{margin:0;height:100%;background:#fff;font-family:system-ui,sans-serif}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
+  #muat{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#fff;color:#334155;z-index:0}
+  #muat img{width:96px;height:auto}
+  #bantu{display:none;font-size:14px;text-align:center;padding:0 24px}
+  #bantu a{color:#1d4ed8}
+</style>
+</head>
+<body>
+<div id="muat">
+  <img src="ikon-192.png" alt="Logo sekolah">
+  <div>Memuatkan e-RPH…</div>
+  <div id="bantu">Jika tidak muncul, <a id="pautan" href="#">tekan di sini</a>.</div>
+</div>
+<iframe id="rangka" title="e-RPH" allow="clipboard-write; fullscreen"></iframe>
+<script>
+  // Tukar pautan ini sahaja jika sistem dipasang semula dengan pautan baharu.
+  var PAUTAN = 'https://script.google.com/macros/s/AKfycbyQrGysFAUYs6cuiB3vD62aDqoDkp1wcuoi1Z1zpR0Tevcq7pXBbxW0t_W5WQ-fbe4h/exec';
+  document.getElementById('rangka').src = PAUTAN;
+  document.getElementById('pautan').href = PAUTAN;
+  setTimeout(function () { document.getElementById('bantu').style.display = 'block'; }, 10000);
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
+</script>
+</body>
+</html>
