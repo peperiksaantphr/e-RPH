@@ -14,7 +14,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
   html,body{margin:0;height:100%;background:#fff;font-family:system-ui,sans-serif}
-  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
+  iframe{position:fixed;left:0;right:0;bottom:0;top:0;width:100%;height:100%;border:0;background:#fff}
+  #bar{display:none;position:fixed;top:0;left:0;right:0;height:34px;z-index:2;align-items:center;justify-content:center;padding-top:env(safe-area-inset-top);background:#EFF6FF;border-bottom:1px solid #BFDBFE;font-size:13px}
+  #bar a{color:#1d4ed8;font-weight:600;text-decoration:none;padding:6px 12px}
+  body.app #bar{display:flex}
+  body.app iframe{top:calc(34px + env(safe-area-inset-top));height:auto}
   #muat{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#fff;color:#334155;z-index:0}
   #muat img{width:96px;height:auto}
   #bantu{display:none;font-size:14px;text-align:center;padding:0 24px}
@@ -22,6 +26,7 @@
 </style>
 </head>
 <body>
+<div id="bar"><a id="pelayar" href="#" target="_blank" rel="noopener">Buka dalam pelayar untuk cetak ↗</a></div>
 <div id="muat">
   <img src="ikon-192.png" alt="Logo sekolah">
   <div>Memuatkan e-RPH…</div>
@@ -33,6 +38,10 @@
   var PAUTAN = 'https://script.google.com/macros/s/AKfycbyQrGysFAUYs6cuiB3vD62aDqoDkp1wcuoi1Z1zpR0Tevcq7pXBbxW0t_W5WQ-fbe4h/exec';
   document.getElementById('rangka').src = PAUTAN;
   document.getElementById('pautan').href = PAUTAN;
+  document.getElementById('pelayar').href = PAUTAN;
+  // Bar hanya muncul dalam aplikasi yang dipasang (cetakan tidak berfungsi di sini, tetapi berfungsi dalam pelayar).
+  var dalamApp = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  if (dalamApp) document.body.className = 'app';
   setTimeout(function () { document.getElementById('bantu').style.display = 'block'; }, 10000);
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
 </script>
